@@ -95,7 +95,7 @@ FAILURE_APPCONFIG_CONFIGURATION: YOUR APPCONFIG CONFIGURATION PROFILE
 ```
 
 8. Add permissions to the AppConfig Application, Environment, and Configuration Profile for your Lambda function.
-   If the AppConfig extension can't be reached, the last configuration is kept for up to 10 seconds.
+   If the AppConfig extension can't be reached or answers with a server error, the last configuration is kept for up to 10 seconds. A configuration it doesn't find disables injection.
 9. Try it out!
 
 ## Usage
