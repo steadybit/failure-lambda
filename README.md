@@ -34,6 +34,8 @@ exports.handler = failureLambda(async (event, context) => {
 })
 ```
 
+Handlers that take a callback as their third argument work as well, on the runtimes that still support them (up to Node.js 22).
+
 4. Create a parameter in SSM Parameter Store.
 
 ```json
