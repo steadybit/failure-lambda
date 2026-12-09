@@ -34,6 +34,8 @@ exports.handler = failureLambda(async (event, context) => {
 })
 ```
 
+Handlers that take a callback as their third argument work as well.
+
 4. Create a parameter in SSM Parameter Store.
 
 ```json
