@@ -55,6 +55,7 @@ aws ssm put-parameter --region eu-west-1 --name failureLambdaConfig --type Strin
 ```
 
 5. Add an environment variable to your Lambda function with the key FAILURE_INJECTION_PARAM and the value set to the name of your parameter in SSM Parameter Store.
+   The parameter is cached for one second per Lambda instance, so changes apply within a second and SSM isn't called on every invocation. Set `FAILURE_INJECTION_CACHE_TTL_MS` to change that (`0` disables the cache). If reading the parameter fails, for example because SSM throttles the requests, the last value read is used.
 6. Add permissions to the parameter for your Lambda function.
 7. Try it out!
 
