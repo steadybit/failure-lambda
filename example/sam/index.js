@@ -14,11 +14,16 @@ exports.handler = failureLambda(async (event, context) => {
           id: Date.now(),
           contents: contents,
         },
-      })
+      }),
     );
   } catch (err) {
     console.log(err);
-    return err;
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        message: err.message,
+      }),
+    };
   }
 
   return {
