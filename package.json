@@ -1,6 +1,6 @@
 {
   "name": "@steadybit/failure-lambda",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Module for failure injection into AWS Lambda",
   "main": "./lib/failure.js",
   "scripts": {
