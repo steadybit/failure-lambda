@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 v0.7.0
+
+- Cache the SSM parameter for one second (`FAILURE_INJECTION_CACHE_TTL_MS`)
+- Keep the last config for up to 10 seconds if SSM or AppConfig requests fail
+- Fixed callback-style handlers losing their result
+- Fixed the network block staying active after the invocation it was meant for
+- Fixed handlers failing if the config isn't a JSON object, e.g. `null`
+
 ## 2024-08-26 v0.6.0
 
 - Update to AWS-SDK v3 to be able to support Node > v18
