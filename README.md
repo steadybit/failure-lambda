@@ -141,6 +141,10 @@ npm install
 sls deploy
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the development setup and the release process.
+
 ## Notes
 
 This module is a fork of Gunnar Grosch's [failure-lambda](https://github.com/gunnargrosch/failure-lambda).
