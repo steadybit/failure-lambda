@@ -8,15 +8,19 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
     steps:
       - uses: actions/checkout@v6
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
       - run: git remote add test git@github.com:steadybit/cli.git
+      - run: npm install -g npm@12
       - run: npm ci
       - run: npm run verify
       - name: 'set up snyk'
@@ -26,6 +30,5 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
           SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
         run: snyk monitor --org="$SNYK_ORG_ID" --prune-repeated-subdependencies
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPMJS_PUBLISH_TOKEN }}
+      # The version goes live once a maintainer approves it on npmjs.com or with `npm stage approve`.
+      - run: npm stage publish --access public
